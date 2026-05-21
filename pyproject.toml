@@ -1,0 +1,27 @@
+[project]
+name = "balsamiq-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude create and edit Balsamiq Wireframes .bmpr files"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.27.1",
+]
+
+[project.scripts]
+balsamiq-mcp = "main:mcp.run"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = []
+include = ["main.py", "bmpr_builder.py", "controls.py", "schema.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
