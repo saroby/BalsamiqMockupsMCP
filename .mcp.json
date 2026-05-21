@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "balsamiq": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "run",
+        "python",
+        "main.py"
+      ]
+    }
+  }
+}

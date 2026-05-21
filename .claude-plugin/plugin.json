@@ -1,0 +1,11 @@
+{
+  "name": "balsamiq-mockups",
+  "version": "0.1.0",
+  "description": "Generate and edit Balsamiq Wireframes (.bmpr) files from natural language. Bundles an MCP server, a design skill, and a /balsamiq-mockup slash command.",
+  "author": {
+    "name": "Louis Shin",
+    "email": "sin870320@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["balsamiq", "wireframes", "mockup", "design", "mcp"]
+}

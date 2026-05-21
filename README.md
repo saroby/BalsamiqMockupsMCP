@@ -35,7 +35,24 @@ open login_form.bmpr        # should open cleanly in Balsamiq
 
 ## Wire it into your MCP client
 
-### Claude Desktop / Claude Code
+### Claude Code (recommended — install as a plugin)
+
+This repo ships as a Claude Code plugin. From inside Claude Code:
+
+```text
+/plugin install /absolute/path/to/balsamiq-mockups-mcp
+```
+
+That single step gives you:
+
+- the `balsamiq` MCP server (5 tools)
+- the `/balsamiq-mockup <description>` slash command
+- the `balsamiq-design` skill (auto-activates on Balsamiq tasks)
+
+No config files to edit, no absolute paths to hardcode — the plugin
+uses `${CLAUDE_PLUGIN_ROOT}` internally.
+
+### Claude Desktop (manual MCP config)
 
 Add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
