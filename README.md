@@ -37,17 +37,21 @@ open login_form.bmpr        # should open cleanly in Balsamiq
 
 ### Claude Code (recommended — install as a plugin)
 
-This repo ships as a Claude Code plugin. From inside Claude Code:
+This repo ships as a Claude Code plugin with its own marketplace
+manifest. From inside Claude Code, register the marketplace and install
+the plugin:
 
 ```text
-/plugin install /absolute/path/to/balsamiq-mockups-mcp
+/plugin marketplace add /absolute/path/to/balsamiq-mockups-mcp
+/plugin install balsamiq-mockups@balsamiq-mockups-mcp
 ```
 
-That single step gives you:
+That gives you:
 
 - the `balsamiq` MCP server (5 tools)
-- the `/balsamiq-mockup <description>` slash command
-- the `balsamiq-design` skill (auto-activates on Balsamiq tasks)
+- the `/balsamiq-mockups:balsamiq-mockup <description>` slash command
+- the `balsamiq-mockups:balsamiq-design` skill (auto-activates on
+  Balsamiq tasks)
 
 No config files to edit, no absolute paths to hardcode — the plugin
 uses `${CLAUDE_PLUGIN_ROOT}` internally.
@@ -101,7 +105,7 @@ open demo.bmpr
 
 Once wired in, just ask:
 
-> "Create a settings screen mockup at `~/Desktop/settings.bmpr` with a title, three toggles, and a save button."
+> "Create a settings screen mockup at `~/Desktop/settings.bmpr` with a title, three checkboxes, and a save button."
 
 Claude calls `create_mockup`. You open the file in Balsamiq.
 
@@ -154,7 +158,7 @@ All file paths support `~` expansion and may be relative or absolute.
 ```
 
 Common shortcuts that fold into `properties` if present at the top level:
-`text`, `src`, `hint`, `state`, `align`, `value`, `color`, `selectedIndex`, `groupName`, `url`, `size`, `bold`, `italic`, `direction`, `borderStyle`, `multiline`, `icon`, `tooltipDirection`.
+`text`, `src`, `hint`, `state`, `align`, `value`, `color`, `selectedIndex`, `groupName`, `url`, `size`, `bold`, `italic`, `rowHeight`, `min`, `max`, `direction`, `borderStyle`, `multiline`, `icon`, `tooltipDirection`, `stroke`, `curvature`. Explicit `properties.<key>` always wins over a top-level shortcut.
 
 ### Type-specific notes
 

@@ -31,9 +31,16 @@ User's request: $ARGUMENTS
      omit them for short text so Balsamiq auto-sizes.
 
 4. **Call the MCP tool.**
-   - First screen → `create_mockup(file_path, wireframe_name, controls)`.
-   - Subsequent screens or edits → `update_mockup` or
-     `add_control_to_wireframe`.
+   - First screen → `create_mockup` with **named arguments**. The
+     positional order is
+     `(file_path, project_name?, wireframe_name?, controls?, description?)`,
+     so always pass `wireframe_name=` and `controls=` by name — never
+     positionally, or you'll silently put the wireframe name into the
+     project name slot.
+   - Subsequent screens or edits → `update_mockup(file_path=…,
+     wireframe_name=…, controls=…)` to replace, or
+     `add_control_to_wireframe(file_path=…, wireframe_name=…,
+     control=…)` to append one.
    - All `controls` entries use the friendly `ControlSpec` shape:
      `{type, x, y, width?, height?, text?, properties?}`.
 

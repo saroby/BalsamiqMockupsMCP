@@ -41,10 +41,12 @@ builder stringifies them under the hood — never pass strings or floats.
 
 `text`, `src`, `hint`, `state`, `align`, `value`, `color`,
 `selectedIndex`, `groupName`, `url`, `size`, `bold`, `italic`,
-`direction`, `borderStyle`, `multiline`, `icon`, `tooltipDirection`.
+`rowHeight`, `min`, `max`, `direction`, `borderStyle`, `multiline`,
+`icon`, `tooltipDirection`, `stroke`, `curvature`.
 
-If you set both `text` at the top level and `properties.text`, the
-top-level wins.
+If you set both `text` at the top level *and* `properties.text`, the
+explicit `properties.text` wins. Top-level shortcuts only fill in keys
+that `properties` hasn't already set.
 
 ## The 40 supported control types
 
@@ -71,7 +73,10 @@ and explain the compromise.
 ## Layout conventions
 
 - **Canvas sizes**:
-  - iPhone-ish phone: 360 × 640
+  - Generic phone: 360 × 640 — fine if you're laying out controls
+    freely. **But the `iPhone` control type is 436 × 867** (it
+    defaults to `model=IPhoneX`); place it at `(0,0)` and put other
+    controls inside that rect.
   - Tablet: 768 × 1024
   - Desktop window: 800 × 600 (use a `TitleWindow` at 0,0 of that size)
 - **Spacing**: leave 16-24 px between controls. Stick inputs in a
@@ -100,7 +105,7 @@ and explain the compromise.
 | `PointyButton` | `properties.direction` ∈ `left`, `right`. |
 | `Arrow` | Needs `properties.p0`, `p1`, `p2` (control points like `"0,0"`), plus `stroke`, `curvature`. Skip arrows unless the user explicitly asks. |
 | `Image` / `VideoPlayer` | `properties.src` is a URL or local path; Balsamiq shows a placeholder if missing. |
-| `iPhone` | A 360×640 phone chrome. Place at (0,0) and lay other controls inside it for a phone mockup. |
+| `iPhone` | Phone chrome, defaults to `model=IPhoneX` at **436×867**. Place at (0,0) and lay other controls inside that rect. Override via `properties.model` (e.g. `IPhone5`). |
 | `SiteMap` | `text` is the indented tree (tabs for depth). |
 
 ## Recommended workflow
@@ -143,13 +148,17 @@ That JSON list is exactly what you pass to `create_mockup`'s
 
 ## Failure modes to avoid
 
-- **Floats for x/y/width/height** → the builder errors out. Round
-  everything before emitting.
-- **Strings for `x`/`y`** in the *friendly* spec → also rejected.
-  Strings are only used internally in the SQLite payload.
-- **Inventing typeIDs** (`Window`, `RadioButton`, `Table`, `TabBar`,
-  `ListBox`, `HRule`, `HScrollBar`) → silent render failure. None of
-  those exist. Use the table above.
+- **Floats for x/y/width/height** silently truncate. `int(3.7)` → 3 —
+  no error, but coordinates land 1 px off. Round explicitly in your
+  spec before emitting; don't rely on the builder.
+- **Non-numeric strings for x/y/width/height** (e.g. `"100px"`,
+  `"auto"`, `""`) raise `ValueError`. Numeric strings like `"100"`
+  parse fine via `int(...)`, but always pass real integers in the
+  friendly spec — the builder stringifies for the SQLite payload
+  internally.
+- **Inventing typeIDs** (`Window`, `RadioButton`, `Toggle`, `Switch`,
+  `Table`, `TabBar`, `ListBox`, `HRule`, `HScrollBar`) → `ValueError`
+  with a suggestion list. None of those exist. Use the table above.
 - **Calling `update_mockup` to change one control** → it *replaces* all
   controls on the wireframe. Use `add_control_to_wireframe` to append,
   or re-emit the full list.
